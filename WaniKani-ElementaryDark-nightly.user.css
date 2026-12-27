@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark (Nightly)
 @namespace    github.com/openstyles/stylus
-@version      3.1.18.202605250001
+@version      3.1.19.202612270304
 @license      MIT
 @description  Dark theme for the WaniKani domain
 @author       Everesh
@@ -927,6 +927,7 @@
     --color-section-header-border: var(--USER-surface-4, #535353);
     --color-item-spread-total-border: var(--USER-surface-4, #535353);
     --color-item-spread-total-background: var(--USER-surface-3, #303030);
+    --color-user-note-count: var(--USER-text, #eeeeee);
   }
   
   #turbo-body,
@@ -1590,20 +1591,20 @@
     text-shadow: none;
     color: var(--USER-text-inv, #151515);
   }
-  .additional-content__content .subject-section__meanings {
-    align-items: center;
-    margin-bottom: 8px;
-    margin-top: 8px;
+  .additional-content__content .subject-subsection__subtitle {
+    font-weight: bold;
   }
-  .additional-content__content .subject-section__meanings-title {
-    color: var(--USER-text, #eeeeee);
-    font-size: 1rem;
-  }
-  .additional-content__content .subject-section__meanings-items,
-  .additional-content__content .subject-readings {
+  .additional-content__content .subject-subsection[data-name=primaryMeaning] .subject-subsection__content {
     color: var(--USER-text-hl, #c29354);
     font-weight: bold;
     font-size: 1.5rem;
+  }
+  .additional-content__content .subject-subsection[data-name=alternativeMeanings] .subject-subsection__content,
+  .additional-content__content .subject-subsection[data-name=synonyms] .user-synonyms__item[data-list-item=""] {
+    color: var(--USER-text-hl, #c29354);
+    font-weight: bold;
+    font-style: italic;
+    font-size: 1.2rem;
   }
   .additional-content__content .subject-readings__reading-title,
   .additional-content__content .subject-readings {
