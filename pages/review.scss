@@ -110,7 +110,7 @@
   }
 
   .subject-subsection__subtitle {
-    font-weight: bold;
+    font-weight: 500;
   }
 
   .subject-subsection[data-name="primaryMeaning"] .subject-subsection__content {
@@ -122,7 +122,7 @@
   .subject-subsection[data-name="alternativeMeanings"] .subject-subsection__content,
   .subject-subsection[data-name="synonyms"] .user-synonyms__item[data-list-item=""] {
     color: $text-hl;
-    font-weight: bold;
+    font-weight: 600;
     font-style: italic;
     font-size: 1.2rem;
   }
