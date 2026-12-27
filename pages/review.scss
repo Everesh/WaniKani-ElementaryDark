@@ -115,11 +115,12 @@
     margin-top: 8px;
   }
 
-  .subject-section__meanings-title {
+  .subject-subsection--primary-meaning > .subject-subsection__subsubtitle {
     color: $text;
     font-size: 1rem;
   }
   .subject-section__meanings-items,
+  .subject-subsection--primary-meaning > .subject-subsection__content,
   .subject-readings {
     color: $text-hl;
     font-weight: bold;
