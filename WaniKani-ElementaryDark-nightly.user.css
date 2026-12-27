@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark (Nightly)
 @namespace    github.com/openstyles/stylus
-@version      3.1.19.202612270304
+@version      3.1.19.202612270311
 @license      MIT
 @description  Dark theme for the WaniKani domain
 @author       Everesh
@@ -1592,7 +1592,7 @@
     color: var(--USER-text-inv, #151515);
   }
   .additional-content__content .subject-subsection__subtitle {
-    font-weight: bold;
+    font-weight: 500;
   }
   .additional-content__content .subject-subsection[data-name=primaryMeaning] .subject-subsection__content {
     color: var(--USER-text-hl, #c29354);
@@ -1602,7 +1602,7 @@
   .additional-content__content .subject-subsection[data-name=alternativeMeanings] .subject-subsection__content,
   .additional-content__content .subject-subsection[data-name=synonyms] .user-synonyms__item[data-list-item=""] {
     color: var(--USER-text-hl, #c29354);
-    font-weight: bold;
+    font-weight: 600;
     font-style: italic;
     font-size: 1.2rem;
   }
