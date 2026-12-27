@@ -109,22 +109,22 @@
     }
   }
 
-  .subject-section__meanings {
-    align-items: center;
-    margin-bottom: 8px;
-    margin-top: 8px;
+  .subject-subsection__subtitle {
+    font-weight: bold;
   }
 
-  .subject-subsection--primary-meaning > .subject-subsection__subsubtitle {
-    color: $text;
-    font-size: 1rem;
-  }
-  .subject-section__meanings-items,
-  .subject-subsection--primary-meaning > .subject-subsection__content,
-  .subject-readings {
+  .subject-subsection[data-name="primaryMeaning"] .subject-subsection__content {
     color: $text-hl;
     font-weight: bold;
     font-size: 1.5rem;
+  }
+
+  .subject-subsection[data-name="alternativeMeanings"] .subject-subsection__content,
+  .subject-subsection[data-name="synonyms"] .user-synonyms__item[data-list-item=""] {
+    color: $text-hl;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 1.2rem;
   }
 
   .subject-readings__reading-title,
