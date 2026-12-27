@@ -140,6 +140,11 @@
   .subject-readings__reading--primary {
     opacity: 1;
     font-weight: bold;
+
+    .subject-readings__reading-items {
+      font-size: 1.5rem;
+      color: $text-hl;
+    }
   }
 
   .subject-readings__reading-title {
