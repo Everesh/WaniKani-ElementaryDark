@@ -27,9 +27,7 @@
     margin: 0;
   }
 
-  #section-meaning,
-  #section-reading,
-  #section-context {
+  wk-collapsible-section {
     .subject-section__subtitle,
     .subject-section__text {
       text-shadow: none;
@@ -43,11 +41,18 @@
       align-items: center;
     }
 
-    .subject-section__meanings:first-child p.subject-section__meanings-items,
-    .subject-section__meanings:nth-child(2) p.subject-section__meanings-items {
+    .subject-subsection[data-name="primaryMeaning"] .subject-subsection__content {
       color: $text-hl;
       font-weight: bold;
       font-size: 1.5rem;
+    }
+
+    .subject-subsection[data-name="alternativeMeanings"] .subject-subsection__content,
+    .subject-subsection[data-name="synonyms"] .user-synonyms__item[data-list-item=""] {
+      color: $text-hl;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.2rem;
     }
 
     .user-note__link {
