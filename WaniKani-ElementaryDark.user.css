@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark
 @namespace    github.com/openstyles/stylus
-@version      3.1.18
+@version      3.1.19
 @license      MIT
 @description  Dark theme for the WaniKani domain
 @author       Everesh
@@ -927,6 +927,7 @@
     --color-section-header-border: var(--USER-surface-4, #535353);
     --color-item-spread-total-border: var(--USER-surface-4, #535353);
     --color-item-spread-total-background: var(--USER-surface-3, #303030);
+    --color-user-note-count: var(--USER-text, #eeeeee);
   }
   
   #turbo-body,
@@ -1590,20 +1591,20 @@
     text-shadow: none;
     color: var(--USER-text-inv, #151515);
   }
-  .additional-content__content .subject-section__meanings {
-    align-items: center;
-    margin-bottom: 8px;
-    margin-top: 8px;
+  .additional-content__content .subject-subsection__subtitle {
+    font-weight: 500;
   }
-  .additional-content__content .subject-section__meanings-title {
-    color: var(--USER-text, #eeeeee);
-    font-size: 1rem;
-  }
-  .additional-content__content .subject-section__meanings-items,
-  .additional-content__content .subject-readings {
+  .additional-content__content .subject-subsection[data-name=primaryMeaning] .subject-subsection__content {
     color: var(--USER-text-hl, #c29354);
     font-weight: bold;
     font-size: 1.5rem;
+  }
+  .additional-content__content .subject-subsection[data-name=alternativeMeanings] .subject-subsection__content,
+  .additional-content__content .subject-subsection[data-name=synonyms] .user-synonyms__item[data-list-item=""] {
+    color: var(--USER-text-hl, #c29354);
+    font-weight: 600;
+    font-style: italic;
+    font-size: 1.2rem;
   }
   .additional-content__content .subject-readings__reading-title,
   .additional-content__content .subject-readings {
@@ -1616,6 +1617,10 @@
   .additional-content__content .subject-readings__reading--primary {
     opacity: 1;
     font-weight: bold;
+  }
+  .additional-content__content .subject-readings__reading--primary .subject-readings__reading-items {
+    font-size: 1.5rem;
+    color: var(--USER-text-hl, #c29354);
   }
   .additional-content__content .subject-readings__reading-title {
     color: var(--USER-text, #eeeeee);
@@ -2065,117 +2070,81 @@
   .site-content-container .container:has(.subject-page-header) .subject-page-header__level-and-pagination {
     margin: 0;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-section__subtitle,
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-section__text,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-section__subtitle,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-section__text,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-section__subtitle,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-section__text {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-section__subtitle,
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-section__text {
     text-shadow: none;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-section__meanings-title,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-section__meanings-title,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-section__meanings-title {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-section__meanings-title {
     color: var(--USER-text, #eeeeee);
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-section__meanings,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-section__meanings,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-section__meanings {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-section__meanings {
     align-items: center;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-section__meanings:first-child p.subject-section__meanings-items,
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-section__meanings:nth-child(2) p.subject-section__meanings-items,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-section__meanings:first-child p.subject-section__meanings-items,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-section__meanings:nth-child(2) p.subject-section__meanings-items,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-section__meanings:first-child p.subject-section__meanings-items,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-section__meanings:nth-child(2) p.subject-section__meanings-items {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-subsection[data-name=primaryMeaning] .subject-subsection__content {
     color: var(--USER-text-hl, #c29354);
     font-weight: bold;
     font-size: 1.5rem;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .user-note__link,
-  .site-content-container .container:has(.subject-page-header) #section-reading .user-note__link,
-  .site-content-container .container:has(.subject-page-header) #section-context .user-note__link {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-subsection[data-name=alternativeMeanings] .subject-subsection__content,
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-subsection[data-name=synonyms] .user-synonyms__item[data-list-item=""] {
+    color: var(--USER-text-hl, #c29354);
+    font-weight: 600;
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .user-note__link {
     text-shadow: none;
     color: var(--USER-text-grayed, #bbbbbb);
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .user-note__fields,
-  .site-content-container .container:has(.subject-page-header) #section-reading .user-note__fields,
-  .site-content-container .container:has(.subject-page-header) #section-context .user-note__fields {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .user-note__fields {
     background-color: var(--USER-surface-3, #303030);
     text-shadow: none;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .user-note__fields .user-note__input,
-  .site-content-container .container:has(.subject-page-header) #section-reading .user-note__fields .user-note__input,
-  .site-content-container .container:has(.subject-page-header) #section-context .user-note__fields .user-note__input {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .user-note__fields .user-note__input {
     background-color: var(--USER-surface-3, #303030);
     text-shadow: none;
     color: var(--USER-text, #eeeeee);
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .user-note__fields .user-note__character-count,
-  .site-content-container .container:has(.subject-page-header) #section-reading .user-note__fields .user-note__character-count,
-  .site-content-container .container:has(.subject-page-header) #section-context .user-note__fields .user-note__character-count {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .user-note__fields .user-note__character-count {
     color: var(--USER-text, #eeeeee);
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .user-note__fields .user-note__button,
-  .site-content-container .container:has(.subject-page-header) #section-reading .user-note__fields .user-note__button,
-  .site-content-container .container:has(.subject-page-header) #section-context .user-note__fields .user-note__button {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .user-note__fields .user-note__button {
     text-shadow: none;
     color: var(--USER-text, #eeeeee);
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-readings__reading-title,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-readings__reading-title,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-readings__reading-title {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-readings__reading-title {
     text-shadow: none;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-readings__reading-items,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-readings__reading-items,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-readings__reading-items {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-readings__reading-items {
     text-shadow: none;
     color: var(--USER-text-hl, #c29354);
     font-weight: bold;
     font-size: 1.5rem;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-readings-with-audio,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-readings-with-audio,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-readings-with-audio {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-readings-with-audio {
     text-shadow: none;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-readings-with-audio .reading-with-audio__reading,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-readings-with-audio .reading-with-audio__reading,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-readings-with-audio .reading-with-audio__reading {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-readings-with-audio .reading-with-audio__reading {
     color: var(--USER-text-hl, #c29354);
     font-weight: bold;
     font-size: 2rem;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-collocations__title,
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-collocations,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-collocations__title,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-collocations,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-collocations__title,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-collocations {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-collocations__title,
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-collocations {
     text-shadow: none;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-collocations__patterns::after,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-collocations__patterns::after,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-collocations__patterns::after {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-collocations__patterns::after {
     box-shadow: 0 0 1px var(--USER-text-grayed, #bbbbbb);
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-collocations__pattern-name,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-collocations__pattern-name,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-collocations__pattern-name {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-collocations__pattern-name {
     background-color: var(--USER-surface-inv, #bababa);
     color: var(--USER-surface-2, #282828);
     filter: brightness(0.6);
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-collocations__pattern-name[aria-selected=true],
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-collocations__pattern-name[aria-selected=true],
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-collocations__pattern-name[aria-selected=true] {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-collocations__pattern-name[aria-selected=true] {
     filter: none;
   }
-  .site-content-container .container:has(.subject-page-header) #section-meaning .subject-collocations__pattern-name[aria-selected=true]::after,
-  .site-content-container .container:has(.subject-page-header) #section-reading .subject-collocations__pattern-name[aria-selected=true]::after,
-  .site-content-container .container:has(.subject-page-header) #section-context .subject-collocations__pattern-name[aria-selected=true]::after {
+  .site-content-container .container:has(.subject-page-header) wk-collapsible-section .subject-collocations__pattern-name[aria-selected=true]::after {
     background-image: none;
     background-color: var(--USER-surface-2, #282828);
     box-shadow: 0 0 1px var(--USER-text, #eeeeee);
